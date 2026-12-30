@@ -33,7 +33,7 @@ Node.js 18 or newer is required.
 
 ## Start
 
-In the supported coding agent, type:
+In the supported coding agent, type (any capitalization works):
 
 ```text
 /start 2brain
