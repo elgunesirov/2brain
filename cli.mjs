@@ -63,6 +63,12 @@ function updateAgents(root) {
   if (next !== text || !fs.existsSync(file)) fs.writeFileSync(file, raw.includes('\r\n') ? next.replace(/\n/g, '\r\n') : next);
 }
 
+/** Gemini CLI reads GEMINI.md, not AGENTS.md. A file the project already has is left alone. */
+function addGemini(root) {
+  const file = path.join(root, 'GEMINI.md');
+  if (!fs.existsSync(file)) fs.writeFileSync(file, '# Project AI memory\n\n@./.2brain/AI_INSTRUCTIONS.md\n@./.2brain/INDEX.md\n');
+}
+
 function run(brain, args, cwd) {
   const engine = path.join(brain, 'brain.mjs');
   if (!fs.existsSync(engine)) throw new Error(`2Brain is not installed in ${path.dirname(brain)}. Run: 2brain init`);
@@ -79,6 +85,7 @@ function init(folder, share) {
   migrate(brain);
   fs.copyFileSync(path.join(HERE, 'brain.mjs'), path.join(brain, 'brain.mjs'));
   updateAgents(root);
+  addGemini(root);
   console.log(`2Brain is installed in ${brain} (${created} new files; existing notes are kept).`);
   run(brain, ['install', ...(share ? ['--share'] : [])], root);
   run(brain, ['index'], root);

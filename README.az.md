@@ -30,6 +30,7 @@ Yeniləmək üçün eyni əmri yenidən işə salın. Qeydləriniz qalır.
 | `.claude/settings.local.json` | Claude Code hook-ları; digər ayarlarınız qalır |
 | `.codex/hooks.json` | Codex hook-ları; digər hook-larınız qalır |
 | `AGENTS.md` | iki `2brain` işarəsi arasında qısa bölmə |
+| `GEMINI.md` | yalnız sizdə yoxdursa yaranır; qeydləri Gemini CLI-da yükləyir |
 | `.git/info/exclude` | qeydləri və hook fayllarını commit-lərdən kənarda saxlayır |
 
 Ev qovluğunuza və AI-ların ümumi ayarlarına toxunmur. Başqa layihələr bu qeydləri görmür. 2Brain-i orada da qursanız, hər qovluğun öz yaddaşı olur. Layihənin Git worktree-ləri əsas qovluğun yaddaşından istifadə edir.
@@ -43,6 +44,8 @@ Sessiya başlayanda hook qaydaları, `core/` qovluğunu, layihənin `state.md` f
 AI-a tapşırılıb ki, qərar veriləndə qərarı, səhv düzələndə səhvi yazsın. Fayl dəyişib və ya sizinlə xeyli danışıb heç nə yazmayıbsa, işi bitirməzdən əvvəl xatırlatma alır. Uzun sessiyada xatırlatma təkrarlana bilər. Qeydləri AI yazır, ona görə arada özünüz də baxın.
 
 `AGENTS.md` oxuyan digər AI-lar da bu qeydlərdən istifadə edə bilər, amma onlarda hook yoxdur və yazılı qaydalara əməl etməlidirlər. AI özü başlamasa, `/start 2brain` yazın.
+
+Brauzerdəki ChatGPT və Gemini qovluğunuzu görmür. Onlar üçün `.2brain/AI_INSTRUCTIONS.md` mətnini ChatGPT layihəsinin və ya Gemini Gem-in təlimatlarına yapışdırın, `.2brain/AI_CONTEXT.md` faylını isə yükləyin. Bu fayl aktiv qeydlərin surətidir, `core/`, `life/` və `inbox/` ora düşmür. Qeydlər dəyişəndə onu yenidən yükləyin.
 
 ## Dillər
 
@@ -76,7 +79,7 @@ node .2brain/brain.mjs uninstall            hook-ları sil, qeydləri saxla
 
 `eval` üçün öz suallarınız və hər sualın tapmalı olduğu qeyd yazılmış `recall-cases.json` lazımdır.
 
-`uninstall`-dan sonra `.2brain/` qovluğunu və `AGENTS.md` faylındakı 2Brain bölməsini əl ilə silə bilərsiniz.
+`uninstall`-dan sonra `.2brain/` qovluğunu və `AGENTS.md` və `GEMINI.md` fayllarındakı 2Brain hissəsini əl ilə silə bilərsiniz.
 
 ## Bilmək lazımdır
 

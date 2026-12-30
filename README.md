@@ -30,6 +30,7 @@ Run the same command again to update. Your notes are kept.
 | `.claude/settings.local.json` | hooks for Claude Code; your other settings stay |
 | `.codex/hooks.json` | hooks for Codex; your other hooks stay |
 | `AGENTS.md` | a short section between two `2brain` markers |
+| `GEMINI.md` | created only if you have none; loads the notes in Gemini CLI |
 | `.git/info/exclude` | keeps the notes and hook files out of your commits |
 
 Your home folder and global agent settings are not touched. Other projects do not see the notes unless you install 2Brain there too, and then each folder has its own memory. Git worktrees of the project share the memory of the main checkout.
@@ -43,6 +44,8 @@ When a session starts, a hook loads the rules, `core/`, the project's `state.md`
 The agent is told to save a decision when it is made and an error when it is fixed. If it changes files, or talks with you for a while, without saving anything, a reminder comes before it finishes. The reminder can come again later in a long session. The agent writes the notes, so read them now and then.
 
 Other agents that read `AGENTS.md` can use the same notes, but they have no hooks: they have to follow the written instructions. If yours does not start by itself, write `/start 2brain`.
+
+ChatGPT and Gemini on the web cannot see your folder. For those, paste `.2brain/AI_INSTRUCTIONS.md` into the instructions of a ChatGPT project or a Gemini Gem and upload `.2brain/AI_CONTEXT.md`, a snapshot of the active notes without `core/`, `life/` and `inbox/`. Upload it again when the notes change.
 
 ## Languages
 
@@ -76,7 +79,7 @@ node .2brain/brain.mjs uninstall            remove the hooks, keep the notes
 
 `eval` needs a `recall-cases.json` with your own questions and the entry each should find.
 
-After `uninstall` you can delete `.2brain/` and the 2Brain section of `AGENTS.md` by hand.
+After `uninstall` you can delete `.2brain/` and the 2Brain section of `AGENTS.md` and `GEMINI.md` by hand.
 
 ## Good to know
 

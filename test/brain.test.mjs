@@ -46,11 +46,14 @@ afterEach(() => fs.rmSync(base, { recursive: true, force: true }));
 
 test('init writes only inside the chosen folder and keeps existing files', () => {
   assert.deepEqual(fs.readdirSync(base), ['My & project']);
-  assert.deepEqual(fs.readdirSync(root).sort(), ['.2brain', '.claude', '.codex', 'AGENTS.md']);
+  assert.deepEqual(fs.readdirSync(root).sort(), ['.2brain', '.claude', '.codex', 'AGENTS.md', 'GEMINI.md']);
+  assert.match(fs.readFileSync(path.join(root, 'GEMINI.md'), 'utf8'), /^@\.\/\.2brain\/INDEX\.md$/m);
+  fs.writeFileSync(path.join(root, 'GEMINI.md'), 'my gemini rules');
   write(errors, 'my own text');
   fs.writeFileSync(path.join(root, 'AGENTS.md'), '# Mine\r\n\r\nKeep this.\r\n');
   assert.equal(node([CLI, 'init', '.']).code, 0);
   assert.equal(text(errors), 'my own text');
+  assert.equal(fs.readFileSync(path.join(root, 'GEMINI.md'), 'utf8'), 'my gemini rules');
   const agents = fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8');
   assert.match(agents, /^# Mine\r\n\r\nKeep this\.\r\n/);
   assert.equal(agents.split('## 2Brain').length, 2);
