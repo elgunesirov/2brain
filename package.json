@@ -1,6 +1,6 @@
 {
   "name": "2brain",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "description": "Portable, local-first project memory for AI coding agents",
   "repository": {
@@ -8,6 +8,8 @@
     "url": "https://github.com/elgunesirov/2brain.git"
   },
   "type": "module",
+  "files": ["cli.mjs", "brain.mjs", "templates"],
+  "scripts": { "test": "node --test" },
   "bin": {
     "2brain": "./cli.mjs"
   },

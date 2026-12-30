@@ -1,53 +1,98 @@
 # 2Brain
 
-2Brain is a local-first project memory that can be installed in any code folder. It stores Markdown notes in `.2brain/` and gives supported AI coding agents a `/start 2brain` workflow.
+[Azərbaycanca](README.az.md)
 
-## Requirements
+2Brain gives AI coding agents a memory for one project folder. Decisions, fixed errors, corrections and the state of the work are kept as Markdown files in `.2brain/`. Claude Code and Codex get them back at the start of a session and when a prompt matches an old entry.
 
-- Node.js 18 or newer
-- An AI coding agent that reads `AGENTS.md` (or an equivalent project instruction file) for the slash trigger
+It is one JavaScript file with no dependencies. There is no server or account, and 2Brain sends nothing anywhere itself. The notes your agent reads do go to that agent's model provider, like any other file it opens.
 
-## Install from a cloned checkout
+## Install
 
-From the project folder, run:
-
-```sh
-node path/to/2brain/cli.mjs init .
-```
-
-It creates only missing starter files and adds a short 2Brain section to `AGENTS.md`. Existing files and notes are kept. To rebuild the note index:
-
-```sh
-node path/to/2brain/cli.mjs index .
-```
-
-## Install from GitHub
-
-After publishing this package as its own GitHub repository, users can install into the current project folder with one command:
+You need Node.js 18 or newer. Open a terminal in your project folder and run:
 
 ```sh
 npx --yes --package github:elgunesirov/2brain 2brain init .
 ```
 
-Node.js 18 or newer is required.
+Then open a new Claude Code or Codex session in that folder. Codex asks you to trust new hooks: type `/hooks` once and approve them.
 
-## Start
+In the first session the agent asks a few questions, one at a time, about you and how you like to work. You can skip them.
 
-In the supported coding agent, type (any capitalization works):
+Run the same command again to update. Your notes are kept.
+
+## It works only where you install it
+
+`init` writes to these places, all inside the folder you chose:
+
+| Path | Purpose |
+|---|---|
+| `.2brain/` | the notes and the engine, `brain.mjs` |
+| `.claude/settings.local.json` | hooks for Claude Code; your other settings stay |
+| `.codex/hooks.json` | hooks for Codex; your other hooks stay |
+| `AGENTS.md` | a short section between two `2brain` markers |
+| `.git/info/exclude` | keeps the notes and hook files out of your commits |
+
+Your home folder and global agent settings are not touched. Other projects do not see the notes unless you install 2Brain there too, and then each folder has its own memory. Git worktrees of the project share the memory of the main checkout.
+
+To commit the notes together with the project, install with `--share`. Read them first: everyone who can see the repository will see them.
+
+## What happens in a session
+
+When a session starts, a hook loads the rules, `core/`, the project's `state.md` and the index of notes. On each prompt it looks for up to three matching entries and adds nothing when it is unsure.
+
+The agent is told to save a decision when it is made and an error when it is fixed. If it changes files, or talks with you for a while, without saving anything, a reminder comes before it finishes. The reminder can come again later in a long session. The agent writes the notes, so read them now and then.
+
+Other agents that read `AGENTS.md` can use the same notes, but they have no hooks: they have to follow the written instructions. If yours does not start by itself, write `/start 2brain`.
+
+## Languages
+
+You can write in any language. Notes are written in English so that they all stay searchable, and the agent answers in your language. When your words match nothing, the agent is told to search again with English keywords. After it finds the entry it can save your words as an alias, so the same question finds it directly next time.
+
+`glossary.txt` is optional. It pairs words of your language with English ones; the file that comes with 2Brain has Azerbaijani examples.
+
+## Doctor
+
+Once a day, at the start of a session, 2Brain checks itself. It speaks only when something is wrong.
+
+It repairs small things alone: broken note headers, writes that were cut off, an outdated index, and superseded entries in a note that grew over 20,000 characters (they move to `archive/`). Files are copied to `.2brain/.backups/` first, and `undo` takes the last repair back.
+
+It reports what needs judgment: possible secrets, hook errors, outdated hooks, dead links, likely duplicates, notes nobody checked for 90 days, and notes that are too long.
+
+## Commands
+
+The agent runs these itself. You can too, from the project folder:
 
 ```text
-/start 2brain
+node .2brain/brain.mjs search "words"       find notes
+node .2brain/brain.mjs add decision ...     save a decision, error or lesson
+node .2brain/brain.mjs alias <path:line> "words"
+node .2brain/brain.mjs recent               latest changes
+node .2brain/brain.mjs doctor [--dry-run]   check and repair
+node .2brain/brain.mjs undo                 take back the last repair
+node .2brain/brain.mjs eval                 measure recall on recall-cases.json
+node .2brain/brain.mjs check                look for secrets
+node .2brain/brain.mjs uninstall            remove the hooks, keep the notes
 ```
 
-The project instruction tells the agent to read the local rules and index, then relevant notes. If identity is `not-onboarded`, the agent starts the onboarding interview first, one question at a time. In an AI that does not recognize the slash trigger, open the project folder and ask: “Read `.2brain/AI_INSTRUCTIONS.md` and `.2brain/INDEX.md`, then follow the 2Brain start workflow.” The CLI can install and index memory, but an AI agent must perform the task workflow. ChatGPT's slash commands are controlled by ChatGPT and cannot be registered by a repository; this exact trigger works where project instructions are loaded and interpreted.
+`eval` needs a `recall-cases.json` with your own questions and the entry each should find.
 
-## CLI
+After `uninstall` you can delete `.2brain/` and the 2Brain section of `AGENTS.md` by hand.
 
-```text
-2brain init [folder]
-2brain start [folder]
-2brain index [folder]
-2brain search <words>
+## Good to know
+
+- The hooks contain the full path of the folder. If you move or rename it, run `init` again.
+- The secret check knows common key and token formats. It cannot catch everything, so keep credentials out of notes.
+- `.2brain/.hooks/log.jsonl` records when each hook ran and any error, without the text of your prompts.
+- The notes are plain Markdown with `[[links]]`. You can open `.2brain/` as an Obsidian vault.
+
+## Updating from 0.1
+
+Run `init` again. Notes are kept, the engine and hooks are added, and an old `AI_INSTRUCTIONS.md` is saved as `AI_INSTRUCTIONS.old`.
+
+## Development
+
+```sh
+npm test
 ```
 
-After meaningful work, the AI is instructed to save durable decisions, fixed errors, and project state in Markdown notes. It does not automatically capture full transcripts, so note saving depends on the AI following the project instructions. The tool does not automatically commit, push, or publish project notes.
+License: MIT

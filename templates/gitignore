@@ -1,4 +1,6 @@
-.brain-index.db*
 .hooks/
+.backups/
+.brain-index.db*
+*.tmp
 .obsidian/workspace*
 .obsidian/cache/
