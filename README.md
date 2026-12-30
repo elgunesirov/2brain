@@ -39,7 +39,7 @@ In the supported coding agent, type (any capitalization works):
 /start 2brain
 ```
 
-The project instruction tells the agent to read the local rules and index, then the relevant notes. The CLI can install and index memory, but an AI agent must perform the task workflow. ChatGPT's slash commands are controlled by ChatGPT and cannot be registered by a repository; this exact trigger works where project instructions are loaded and interpreted.
+The project instruction tells the agent to read the local rules and index, then relevant notes. If identity is `not-onboarded`, the agent starts the onboarding interview first, one question at a time. In an AI that does not recognize the slash trigger, open the project folder and ask: “Read `.2brain/AI_INSTRUCTIONS.md` and `.2brain/INDEX.md`, then follow the 2Brain start workflow.” The CLI can install and index memory, but an AI agent must perform the task workflow. ChatGPT's slash commands are controlled by ChatGPT and cannot be registered by a repository; this exact trigger works where project instructions are loaded and interpreted.
 
 ## CLI
 
@@ -50,4 +50,4 @@ The project instruction tells the agent to read the local rules and index, then 
 2brain search <words>
 ```
 
-The tool does not automatically commit, push, or publish project notes.
+After meaningful work, the AI is instructed to save durable decisions, fixed errors, and project state in Markdown notes. It does not automatically capture full transcripts, so note saving depends on the AI following the project instructions. The tool does not automatically commit, push, or publish project notes.
